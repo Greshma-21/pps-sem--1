@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    double Q, D, r1, r2, duration;
+    double epsilon = 1e-9;
+    int found = 0;
+
+    printf("Enter Q: ");
+    scanf("%lf", &Q);
+
+    if (Q < 0)
+    {
+        printf("Invalid Q. Watering suppressed.\n");
+        return 0;
+    }
+
+    D = 9 + 8 * Q;
+
+    if (D < -epsilon)
+    {
+        printf("No real roots. Watering suppressed.\n");
+        return 0;
+    }
+
+    if (D < 0)
+        D = 0;
+
+    r1 = (-3 + sqrt(D)) / 4;
+    r2 = (-3 - sqrt(D)) / 4;
+
+    if (r1 >= 0 && r1 <= 60)
+    {
+        duration = r1;
+        found = 1;
+    }
+
+    if (r2 >= 0 && r2 <= 60)
+    {
+        if (!found || r2 < duration)
+            duration = r2;
+
+        found = 1;
+    }
+
+    if (found)
+        printf("Shortest duration = %.2f minutes\n", duration);
+    else
+        printf("No feasible duration. Watering suppressed.\n");
+
+    return 0;
+}
