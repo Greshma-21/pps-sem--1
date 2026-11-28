@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+int main()
+{
+    float moisture, rainfall;
+    int seasonal_minutes, duration, remaining;
+
+    printf("Enter soil moisture: ");
+    scanf("%f", &moisture);
+
+    printf("Enter rainfall: ");
+    scanf("%f", &rainfall);
+
+    printf("Enter seasonal minutes used: ");
+    scanf("%d", &seasonal_minutes);
+
+    if (moisture < 0 || rainfall < 0 ||
+        seasonal_minutes < 0 || seasonal_minutes > 120)
+    {
+        printf("Invalid input.\n");
+        return 0;
+    }
+
+    if (moisture < 20 && rainfall < 5)
+        duration = 30;
+    else if (moisture < 35 && rainfall < 5)
+        duration = 15;
+    else
+        duration = 0;
+
+    remaining = 120 - seasonal_minutes;
+
+    if (remaining <= 0)
+        duration = 0;
+    else if (duration > remaining)
+        duration = remaining;
+
+    printf("Watering duration = %d minutes\n", duration);
+    printf("Remaining seasonal limit = %d minutes\n", remaining);
+
+    return 0;
+}
