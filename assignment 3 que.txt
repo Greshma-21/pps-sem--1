@@ -1,0 +1,92 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[8][8];
+    float avg[8];
+    int i, j, sum, count;
+    int driest = -1;
+    float key;
+    int found = -1;
+
+    printf("Enter moisture readings for 8 fields and 8 days:\n");
+
+    for (i = 0; i < 8; i++)
+    {
+        for (j = 0; j < 8; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    /* Calculate average for each field */
+    for (i = 0; i < 8; i++)
+    {
+        sum = 0;
+        count = 0;
+
+        for (j = 0; j < 8; j++)
+        {
+            if (a[i][j] != -1)
+            {
+                sum += a[i][j];
+                count++;
+            }
+        }
+
+        if (count > 0)
+            avg[i] = (float)sum / count;
+        else
+            avg[i] = -1;
+    }
+
+    /* Find the driest field */
+    for (i = 0; i < 8; i++)
+    {
+        if (avg[i] != -1)
+        {
+            if (driest == -1 || avg[i] < avg[driest])
+                driest = i;
+        }
+    }
+
+    printf("\nField averages:\n");
+
+    for (i = 0; i < 8; i++)
+    {
+        if (avg[i] == -1)
+            printf("Field %d : No valid data\n", i + 1);
+        else
+            printf("Field %d : %.2f\n", i + 1, avg[i]);
+    }
+
+    if (driest != -1)
+    {
+        printf("\nDriest field = Field %d\n", driest + 1);
+        printf("Average moisture = %.2f\n", avg[driest]);
+    }
+    else
+    {
+        printf("\nNo valid field data.\n");
+    }
+
+    /* Sequential search */
+    printf("\nEnter average moisture to search: ");
+    scanf("%f", &key);
+
+    for (i = 0; i < 8; i++)
+    {
+        if (avg[i] != -1 && avg[i] == key)
+        {
+            found = i;
+            break;
+        }
+    }
+
+    if (found != -1)
+        printf("Key found in Field %d\n", found + 1);
+    else
+        printf("Key not found\n");
+
+    return 0;
+}
